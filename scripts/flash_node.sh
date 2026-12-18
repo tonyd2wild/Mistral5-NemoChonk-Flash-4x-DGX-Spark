@@ -8,7 +8,7 @@
 #   $MODEL_DIR (/model), this repo (/recipe), and $NODE_DIR on local disk (/node: caches, logs; writable).
 # Settings: scripts/common.sh. Knobs (env, same on all 4): PORT 8000, GMU 0.79, MAXLEN 1048576, MAXSEQS 32,
 #   MAXBATCHED 8192, MTP 1, MTP_TOKENS 3, EAGER 0, CG_SIZES (list; 0 = vLLM default), ONLINE_MXFP8 1, MXFP8_LM_HEAD 1,
-#   ROCE_1SHOT 1, SERVED_NAMES "nemochonk-flash", VLLM_EXTRA "", NCCL_EXTRA "" (extra K=V env pairs),
+#   SHARD_ROUTED_UP 0 (1 = shard routed_expert_up_proj + fuse AR with shared_experts), ROCE_1SHOT 1, SERVED_NAMES "nemochonk-flash", VLLM_EXTRA "", NCCL_EXTRA "" (extra K=V env pairs),
 #   RAILS 1 (2 = also NCCL over $HCA2), FLUSH 1, CUDA_COMPAT 0 (1 = NGC forward-compat libcuda),
 #   FLASH_ENV_EXTRA "" (more K=V, e.g. PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True), MIN_AVAIL 100 (GiB).
 # Per node: NODE_IP (this node's fabric IP) and MASTER_ADDR (rank 0's); both default to the node list.
@@ -95,6 +95,7 @@ ENVS=(
 )
 if [ "${ONLINE_MXFP8:-1}" = "1" ]; then ENVS+=(VLLM_ML5_ONLINE_MXFP8=1); fi
 if [ "${MXFP8_LM_HEAD:-1}" = "1" ]; then ENVS+=(VLLM_ML5_MXFP8_LM_HEAD=1); fi
+if [ "${SHARD_ROUTED_UP:-0}" = "1" ]; then ENVS+=(VLLM_ML5_SHARD_ROUTED_UP=1); fi
 if [ "${ROCE_1SHOT:-1}" = "1" ]; then ENVS+=(VLLM_ROCE_1SHOT_ALLREDUCE=1); fi
 if [ "${ONLINE_MXFP8:-1}" = "1" ] || [ "${MXFP8_LM_HEAD:-1}" = "1" ]; then
   ENVS+=(VLLM_DISABLED_KERNELS=${VLLM_DISABLED_KERNELS:-FlashInferCutedslMxfp8LinearKernel,FlashInferCutlassMxfp8LinearKernel,MarlinMxfp8LinearKernel})
