@@ -423,3 +423,83 @@ index c5d99ac..5da3e60 100644
  # Cap rows x k per torch.topk call, whose workspace grows with both (~5.5 GiB
  # for 1024 rows at a 152k vocab). Only splits chunks when k is very large.
  TOPK_MAX_ELEMENTS = 64 << 20
+diff --git a/vllm/parser/engine/streaming_parser_engine.py b/vllm/parser/engine/streaming_parser_engine.py
+index c697028..b6275da 100644
+--- a/vllm/parser/engine/streaming_parser_engine.py
++++ b/vllm/parser/engine/streaming_parser_engine.py
+@@ -7,6 +7,8 @@ from __future__ import annotations
+ 
+ from collections.abc import Sequence
+ from dataclasses import dataclass
++import threading
++import weakref
+ 
+ from vllm.parser.engine.events import EventType, SemanticEvent
+ from vllm.parser.engine.incremental_lexer import (
+@@ -37,9 +39,40 @@ class _DropInfo:
+     extra_token_ids: dict[int, str]
+ 
+ 
++_DROP_INFO_CACHE: dict[
++    tuple[int, int], tuple[Any, Any, _DropInfo | None]
++] = {}
++_DROP_INFO_LOCK = threading.Lock()
++
++
++def _safe_weakref(obj):
++    try:
++        ref = weakref.ref(obj)
++        return lambda: ref() is obj
++    except TypeError:
++        return lambda: True
++
++
+ def _build_drop_info(
+     config: ParserEngineConfig,
+     tokenizer,
++) -> _DropInfo | None:
++    key = (id(config), id(tokenizer))
++    with _DROP_INFO_LOCK:
++        cached = _DROP_INFO_CACHE.get(key)
++        if cached is not None and cached[0]() and cached[1]():
++            return cached[2]
++    res = _build_drop_info_uncached(config, tokenizer)
++    with _DROP_INFO_LOCK:
++        if len(_DROP_INFO_CACHE) >= 64:
++            _DROP_INFO_CACHE.clear()
++        _DROP_INFO_CACHE[key] = (_safe_weakref(config), _safe_weakref(tokenizer), res)
++    return res
++
++
++def _build_drop_info_uncached(
++    config: ParserEngineConfig,
++    tokenizer,
+ ) -> _DropInfo | None:
+     try:
+         special_tokens: list[str] = list(tokenizer.all_special_tokens)
+diff --git a/vllm/parser/mistral.py b/vllm/parser/mistral.py
+index 9d2c52b..f83e083 100644
+--- a/vllm/parser/mistral.py
++++ b/vllm/parser/mistral.py
+@@ -5,6 +5,7 @@ from __future__ import annotations
+ 
+ import functools
+ import json
++import os
+ from collections.abc import Sequence
+ from enum import Enum, auto
+ from random import choices
+@@ -431,6 +432,13 @@ class MistralParser(ParserEngine):
+             return request
+ 
+         response_format = _mistral_response_format(request)
++        if (
++            os.environ.get("VLLM_ML5_SKIP_PLAIN_CHAT_GRAMMAR", "0") == "1"
++            and not request.tools
++            and response_format.get("type") == "text"
++            and getattr(request, "structured_outputs", None) is None
++        ):
++            return request
+         # The grammar replaces response_format as the engine constraint.
+         request.response_format = None
+ 
