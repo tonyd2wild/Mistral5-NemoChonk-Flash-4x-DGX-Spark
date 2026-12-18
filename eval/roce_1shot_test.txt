@@ -1,0 +1,43 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.07 (build 373437299)
+PyTorch Version 2.13.0a0+9186a08
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+NOTE: CUDA Forward Compatibility mode ENABLED.
+  Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.142.
+  See https://docs.nvidia.com/deploy/cuda-compatibility/ for details.
+
+Roce1ShotAllReduce initialized across 4 Sparks!
+/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[ROCE_1SHOT]  1x5632 (  11.0 KiB) | max_err eager=0.0156 cg=0.0156 | eager=  16.5 us | cg/AR=  13.2 us
+[ROCE_1SHOT]  4x5632 (  44.0 KiB) | max_err eager=0.0156 cg=0.0156 | eager=  29.9 us | cg/AR=  27.3 us
+[ROCE_1SHOT]  6x5632 (  66.0 KiB) | max_err eager=0.0156 cg=0.0156 | eager=  38.1 us | cg/AR=  36.1 us
+[ROCE_1SHOT] 16x5632 ( 176.0 KiB) | max_err eager=0.0156 cg=0.0156 | eager=  77.1 us | cg/AR=  75.2 us
+[ROCE_1SHOT] 32x5632 ( 352.0 KiB) | max_err eager=0.0156 cg=0.0156 | eager= 136.4 us | cg/AR= 133.5 us
+NCCL version 2.30.7+cuda13.3
+
+[2026-12-17 21:58:37] <host>:134:134 [0] misc/ibvwrap.cc:402 (wrap_ibv_query_port_speed) NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93

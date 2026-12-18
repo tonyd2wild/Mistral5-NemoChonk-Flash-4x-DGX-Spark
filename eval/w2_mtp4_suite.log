@@ -1,0 +1,11 @@
+== flash-tp4 mtp 22:30
+[flash-tp4-mtp/off/c1] done: auto 0.833, ttft med 0.5s, decode med 57.7 tok/s -> results/categories_flash-tp4-mtp_off_c1_c1t0.json
+no MTP metrics
+[flash-tp4-mtp/off/c4] done: auto 0.881, ttft med 1.35s, decode med 38.7 tok/s, mixed agg med 69.8 tok/s -> results/categories_flash-tp4-mtp_off_c4_c4t0.json
+no MTP metrics
+[flash-tp4-mtp/off/c1] done: auto 0.889, ttft med 0.5s, decode med 59.5 tok/s -> results/categories_flash-tp4-mtp_off_c1_c1t03.json
+no MTP metrics
+GSM8K-50 acc 0.980 (49/50), effort low, wall 43s, wrong: [(12, '12', '13')]
+no MTP metrics
+17/17 passed
+== done 22:37

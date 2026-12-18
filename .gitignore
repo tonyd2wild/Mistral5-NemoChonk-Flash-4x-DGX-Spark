@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# your node list (copy scripts/nodes.conf.example)
+scripts/nodes.conf
+# build output of src/roce_1shot_verbs.cpp
+*.so

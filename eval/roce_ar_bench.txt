@@ -1,0 +1,234 @@
+=== Running RoCE AR bench: 1rail_default (RAILS=1, ) ===
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.07 (build 373437299)
+PyTorch Version 2.13.0a0+9186a08
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+NOTE: CUDA Forward Compatibility mode ENABLED.
+  Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.142.
+  See https://docs.nvidia.com/deploy/cuda-compatibility/ for details.
+
+[1rail_default           ]  1x5632 (  11.0 KiB) | eager med:   47.0 us (p10   44.2, p90   52.4) | cg/AR:  120.3 us
+[1rail_default           ]  4x5632 (  44.0 KiB) | eager med:   56.4 us (p10   52.4, p90   60.6) | cg/AR:  153.7 us
+[1rail_default           ]  6x5632 (  66.0 KiB) | eager med:   57.5 us (p10   54.3, p90   63.6) | cg/AR:  159.3 us
+[1rail_default           ] 16x5632 ( 176.0 KiB) | eager med:   88.0 us (p10   83.9, p90  112.8) | cg/AR:  196.2 us
+[1rail_default           ] 64x5632 ( 704.0 KiB) | eager med:  572.7 us (p10  547.0, p90  657.3) | cg/AR:  720.7 us
+[1rail_default] TIMED OUT OR FAILED (exit 124)
+=== Running RoCE AR bench: 1rail_LL_Tree (RAILS=1, NCCL_PROTO=LL NCCL_ALGO=Tree) ===
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.07 (build 373437299)
+PyTorch Version 2.13.0a0+9186a08
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+NOTE: CUDA Forward Compatibility mode ENABLED.
+  Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.142.
+  See https://docs.nvidia.com/deploy/cuda-compatibility/ for details.
+
+[1rail_LL_Tree           ]  1x5632 (  11.0 KiB) | eager med:   52.4 us (p10   50.3, p90   54.5) | cg/AR:  105.7 us
+[1rail_LL_Tree           ]  4x5632 (  44.0 KiB) | eager med:   78.1 us (p10   73.9, p90   86.0) | cg/AR:  179.7 us
+[1rail_LL_Tree           ]  6x5632 (  66.0 KiB) | eager med:   84.1 us (p10   77.9, p90   92.4) | cg/AR:  173.3 us
+[1rail_LL_Tree           ] 16x5632 ( 176.0 KiB) | eager med:  783.4 us (p10  672.8, p90  830.7) | cg/AR:  686.1 us
+[1rail_LL_Tree           ] 64x5632 ( 704.0 KiB) | eager med: 1400.8 us (p10 1046.3, p90 1876.2) | cg/AR: 1428.4 us
+[1rail_LL_Tree] TIMED OUT OR FAILED (exit 124)
+=== Running RoCE AR bench: 1rail_LL_Ring (RAILS=1, NCCL_PROTO=LL NCCL_ALGO=Ring) ===
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.07 (build 373437299)
+PyTorch Version 2.13.0a0+9186a08
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+NOTE: CUDA Forward Compatibility mode ENABLED.
+  Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.142.
+  See https://docs.nvidia.com/deploy/cuda-compatibility/ for details.
+
+[1rail_LL_Ring           ]  1x5632 (  11.0 KiB) | eager med:   46.5 us (p10   44.2, p90   49.3) | cg/AR:  147.6 us
+[1rail_LL_Ring           ]  4x5632 (  44.0 KiB) | eager med:   55.3 us (p10   51.4, p90   60.6) | cg/AR:  150.8 us
+[1rail_LL_Ring           ]  6x5632 (  66.0 KiB) | eager med:   55.3 us (p10   51.5, p90   59.2) | cg/AR:  145.8 us
+[1rail_LL_Ring           ] 16x5632 ( 176.0 KiB) | eager med:  114.9 us (p10  104.6, p90  129.1) | cg/AR:  177.4 us
+[1rail_LL_Ring           ] 64x5632 ( 704.0 KiB) | eager med: 1890.5 us (p10 1837.0, p90 1946.6) | cg/AR: 2160.5 us
+[1rail_LL_Ring] TIMED OUT OR FAILED (exit 124)
+=== Running RoCE AR bench: 1rail_LL128_Tree (RAILS=1, NCCL_PROTO=LL128 NCCL_ALGO=Tree) ===
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.07 (build 373437299)
+PyTorch Version 2.13.0a0+9186a08
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+NOTE: CUDA Forward Compatibility mode ENABLED.
+  Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.142.
+  See https://docs.nvidia.com/deploy/cuda-compatibility/ for details.
+
+[1rail_LL128_Tree        ]  1x5632 (  11.0 KiB) | eager med:   58.5 us (p10   56.4, p90   60.5) | cg/AR:  156.0 us
+[1rail_LL128_Tree        ]  4x5632 (  44.0 KiB) | eager med:   69.8 us (p10   67.7, p90   71.9) | cg/AR:  190.9 us
+[1rail_LL128_Tree        ]  6x5632 (  66.0 KiB) | eager med:   75.9 us (p10   73.8, p90   78.0) | cg/AR:  196.3 us
+[1rail_LL128_Tree        ] 16x5632 ( 176.0 KiB) | eager med:  112.7 us (p10  106.7, p90  138.9) | cg/AR:  219.0 us
+[1rail_LL128_Tree        ] 64x5632 ( 704.0 KiB) | eager med:  533.5 us (p10  446.7, p90  616.5) | cg/AR:  542.6 us
+[1rail_LL128_Tree] TIMED OUT OR FAILED (exit 124)
+=== Running RoCE AR bench: 1rail_LL_Tree_1ch (RAILS=1, NCCL_PROTO=LL NCCL_ALGO=Tree NCCL_MIN_NCHANNELS=1 NCCL_MAX_NCHANNELS=1) ===
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.07 (build 373437299)
+PyTorch Version 2.13.0a0+9186a08
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+NOTE: CUDA Forward Compatibility mode ENABLED.
+  Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.142.
+  See https://docs.nvidia.com/deploy/cuda-compatibility/ for details.
+
+[1rail_LL_Tree_1ch       ]  1x5632 (  11.0 KiB) | eager med:   52.9 us (p10   52.2, p90   54.6) | cg/AR:  136.0 us
+[1rail_LL_Tree_1ch       ]  4x5632 (  44.0 KiB) | eager med:   91.9 us (p10   89.3, p90   95.4) | cg/AR:  184.9 us
+[1rail_LL_Tree_1ch       ]  6x5632 (  66.0 KiB) | eager med:  103.6 us (p10  100.4, p90  105.6) | cg/AR:  200.9 us
+[1rail_LL_Tree_1ch       ] 16x5632 ( 176.0 KiB) | eager med:  165.0 us (p10  158.9, p90  170.0) | cg/AR:  241.4 us
+[1rail_LL_Tree_1ch       ] 64x5632 ( 704.0 KiB) | eager med:  456.8 us (p10  438.3, p90  477.4) | cg/AR:  535.1 us
+[1rail_LL_Tree_1ch] TIMED OUT OR FAILED (exit 124)
+=== Running RoCE AR bench: 1rail_LL_Tree_2ch (RAILS=1, NCCL_PROTO=LL NCCL_ALGO=Tree NCCL_MIN_NCHANNELS=2 NCCL_MAX_NCHANNELS=2) ===
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 26.07 (build 373437299)
+PyTorch Version 2.13.0a0+9186a08
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+NOTE: CUDA Forward Compatibility mode ENABLED.
+  Using CUDA 13.3 driver version 610.43.02 with kernel driver version 580.142.
+  See https://docs.nvidia.com/deploy/cuda-compatibility/ for details.
+
+[1rail_LL_Tree_2ch       ]  1x5632 (  11.0 KiB) | eager med:   49.1 us (p10   47.3, p90   52.3) | cg/AR:  123.8 us
+[1rail_LL_Tree_2ch       ]  4x5632 (  44.0 KiB) | eager med:   83.1 us (p10   79.1, p90   87.3) | cg/AR:  176.7 us
+[1rail_LL_Tree_2ch       ]  6x5632 (  66.0 KiB) | eager med:  103.6 us (p10   93.4, p90  111.7) | cg/AR:  186.1 us
+[1rail_LL_Tree_2ch       ] 16x5632 ( 176.0 KiB) | eager med:  146.7 us (p10  130.4, p90  163.0) | cg/AR:  231.1 us
+[1rail_LL_Tree_2ch       ] 64x5632 ( 704.0 KiB) | eager med:  462.9 us (p10  446.7, p90  483.2) | cg/AR:  546.3 us
+[1rail_LL_Tree_2ch] TIMED OUT OR FAILED (exit 124)

@@ -1,0 +1,8 @@
+model nemochonk-flash
+PASS math 17*23 3.2s content='391' reasoning_chars=72
+PASS tool auto [{"id": "9S4sabclm", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Paris\"}"}}]
+PASS tool forced [{"id": "ygeIHZoxQ", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Lyon\"}"}}]
+PASS streaming chunks=23 text='1, 2, 3, 4, 5, 6, 7, 8, 9, 10.'
+PASS vision red 'red'
+SPEED C1: 400 tokens in 9.5s = 42.0 tok/s end-to-end (incl. prefill+reasoning)
+SMOKE 5/5 passed
