@@ -1,0 +1,122 @@
+diff --git a/vllm/models/mistral/mistral_large5/nvidia/moe.py b/vllm/models/mistral/mistral_large5/nvidia/moe.py
+index 990b0d4..9cc88b3 100644
+--- a/vllm/models/mistral/mistral_large5/nvidia/moe.py
++++ b/vllm/models/mistral/mistral_large5/nvidia/moe.py
+@@ -2,6 +2,7 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Latent shortcut MoE with clamped squared-ReLU activation for Mistral Large 5."""
+ 
++import os
+ from collections.abc import Callable
+ from functools import partial
+ from typing import Literal, assert_never
+@@ -11,7 +12,7 @@ from torch import nn
+ from transformers import PreTrainedConfig
+ 
+ from vllm.config import VllmConfig
+-from vllm.distributed import tensor_model_parallel_all_reduce
++from vllm.distributed import get_tensor_model_parallel_world_size, tensor_model_parallel_all_reduce
+ from vllm.model_executor.layers.fused_moe import FusedMoEFactory, GateLinear
+ from vllm.model_executor.layers.fused_moe.activation import MoEActivation
+ from vllm.model_executor.layers.fused_moe.config import (
+@@ -34,7 +35,7 @@ from vllm.model_executor.layers.fused_moe.unquantized_fused_moe_method import (
+ )
+ from vllm.model_executor.layers.fusion.quant_activation import QuantizedActivation
+ from vllm.model_executor.layers.layernorm import RMSNorm
+-from vllm.model_executor.layers.linear import ReplicatedLinear
++from vllm.model_executor.layers.linear import ReplicatedLinear, RowParallelLinear
+ from vllm.model_executor.layers.quantization import QuantizationConfig
+ from vllm.model_executor.layers.quantization.utils.quant_utils import kMxfp8Dynamic
+ from vllm.models.mistral.mistral_large5.nvidia.mlp import ClampedReLU2FeedForward
+@@ -328,13 +329,34 @@ class MistralLatentMoE(nn.Module):
+             prefix=f"{prefix}.routed_expert_down_proj",
+         )
+         self.routed_expert_norm = RMSNorm(latent_size, eps=config.rms_norm_eps)
+-        self.routed_expert_up_proj = ReplicatedLinear(
+-            latent_size,
+-            hidden_size,
+-            bias=False,
+-            quant_config=quant_config,
+-            prefix=f"{prefix}.routed_expert_up_proj",
++        tp_size = get_tensor_model_parallel_world_size()
++        self._shard_routed_up = (
++            os.environ.get("VLLM_ML5_SHARD_ROUTED_UP") == "1"
++            and tp_size > 1
++            and (latent_size % tp_size == 0)
++            and ((latent_size // tp_size) % 128 == 0)
+         )
++        self._reduce_results = reduce_results
++        if self._shard_routed_up:
++            self.routed_expert_up_proj: ReplicatedLinear | RowParallelLinear = (
++                RowParallelLinear(
++                    latent_size,
++                    hidden_size,
++                    bias=False,
++                    input_is_parallel=False,
++                    reduce_results=False,
++                    quant_config=quant_config,
++                    prefix=f"{prefix}.routed_expert_up_proj",
++                )
++            )
++        else:
++            self.routed_expert_up_proj = ReplicatedLinear(
++                latent_size,
++                hidden_size,
++                bias=False,
++                quant_config=quant_config,
++                prefix=f"{prefix}.routed_expert_up_proj",
++            )
+ 
+         scoring_func = getattr(config, "scoring_func", "sigmoid")
+         routed_scale = getattr(config, "routed_scaling_factor", 1.0)
+@@ -381,7 +403,7 @@ class MistralLatentMoE(nn.Module):
+             clamp_scale=clamp_scale,
+             quant_config=quant_config,
+             prefix=f"{prefix}.shared_experts",
+-            reduce_results=reduce_results,
++            reduce_results=False if self._shard_routed_up else reduce_results,
+         )
+ 
+     def routed_prologue(
+@@ -440,7 +462,7 @@ class MistralLatentMoE(nn.Module):
+         *,
+         scatter: Callable[[torch.Tensor], torch.Tensor] | None = None,
+         gather_routed: Callable[[torch.Tensor], torch.Tensor] | None = None,
+-    ) -> tuple[torch.Tensor, torch.Tensor]:
++    ) -> tuple[torch.Tensor | None, torch.Tensor | None]:
+         if gather_routed is not None:
+             router_logits = local_router_logits(self.gate, router_input)
+             routed_input, _ = self.routed_expert_down_proj(down_proj_input)
+@@ -454,4 +476,15 @@ class MistralLatentMoE(nn.Module):
+         routed_output = self.routed_expert_norm(routed_output)
+         routed_output, _ = self.routed_expert_up_proj(routed_output)
+         shared_output = self.shared_experts(ffn_input)
++        if self._shard_routed_up:
++            if scatter is not None:
++                routed_output = tensor_model_parallel_all_reduce(routed_output)
++                if self._reduce_results:
++                    shared_output = tensor_model_parallel_all_reduce(shared_output)
++                return routed_output, shared_output
++            combined = routed_output + shared_output
++            if self._reduce_results:
++                combined = tensor_model_parallel_all_reduce(combined)
++                return combined, None
++            return None, combined
+         return routed_output, shared_output
+diff --git a/vllm/models/mistral/mistral_large5/nvidia/mtp.py b/vllm/models/mistral/mistral_large5/nvidia/mtp.py
+index 526b95a..d25fa76 100644
+--- a/vllm/models/mistral/mistral_large5/nvidia/mtp.py
++++ b/vllm/models/mistral/mistral_large5/nvidia/mtp.py
+@@ -186,7 +186,11 @@ class MistralLarge5MTPDecoderLayer(nn.Module):
+             else:
+                 routed_in = normed_ffn
+             routed_out, shared_out = self.mlp(normed_ffn, routed_in, routed_in)
+-            ffn_out = routed_out + shared_out
++            ffn_out = (
++                routed_out
++                if shared_out is None
++                else (shared_out if routed_out is None else routed_out + shared_out)
++            )
+         else:
+             ffn_out = self.mlp(normed_ffn)
+         return ffn_out, residual
